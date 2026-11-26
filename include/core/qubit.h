@@ -5,19 +5,19 @@
 #include <stddef.h>
 
 typedef struct {
-    double real;
-    double imag;
-} qScT;  /// complex
+        double real;
+        double imag;
+} qisc_complex_t; /// complex
 
 typedef struct {
-    int n;
-    size_t dim;
-    double complex *state_amps;
-} circuitt;
+        int n;
+        size_t dim;
+        double complex *state_amps;
+} qisc_circuit_t;
 
-circuitt *createcirc(int n);
-void destroycirc(circuitt *circuit);
-int resetcirc(circuitt *circuit);
-int statevec(const circuitt *circuit, qScT *out_state, size_t out_len);
+qisc_circuit_t *createcirc (int n);
+void destroycirc (qisc_circuit_t *circuit);
+int resetcirc (qisc_circuit_t *circuit);
+int statevec (const qisc_circuit_t *circuit, qisc_complex_t *out_state, size_t out_len);
 
 #endif

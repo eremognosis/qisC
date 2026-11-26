@@ -62,7 +62,7 @@ I wish there existed some auto doc maker in my flavour
 | `ERRTNSR004` | `INVALID INPUT` | Tensor helper received invalid matrix pointers, output pointers, or dimensions. | Check all pointers and dimensions before calling. |
 | `ERRTNSR006` | `ZERO VECTOR` | `tensor_normalize()` cannot normalize a zero vector. | Ensure at least one amplitude is non-zero before normalizing. |
 
-(005 is currently unused mostly because highly caffeinaated coders at 3 am is bad at counting.)
+(005 is currently unused mostly because highly caffeinaated coders at 3 am are bad at counting.)
 
 ## Grover Errors
 
@@ -82,6 +82,3 @@ I wish there existed some auto doc maker in my flavour
 | `ERRGRV012` | `MARKED STATE OUT OF RANGE` | `grover_search()` marked state is greater than/equal to `circuit->dim`. | Use a basis state in `[0, circuit->dim - 1]`. |
 | `ERRGRV013` | `NULL OUTPUT STATE` | `grovermlstate()` received `NULL` for `out_state`. | Pass a valid `size_t *`. |
 
-## Notes For Maintainers(Me)
--- no notes im good
--- there will be more errors as we (I) add features anyway so lemme pet the cat and study chem

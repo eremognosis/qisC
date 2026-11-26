@@ -5,26 +5,25 @@
 #ifndef QISC_GATE_H
 #define QISC_GATE_H
 #include <complex.h>
+#include <stdbool.h>
 #include <stddef.h>
 #include "core/qubit.h"
-#include <stdbool.h>
 
 
 typedef struct {
-    int n;
-    size_t dim; /// 2**n but just redundancy soi that a osychic aint eqquired to underfstand
-    double complex *data; /// flattenned
-} Gate;
+        int n;
+        size_t dim;
+        double complex *data; /// flattenned
+} qisc_gate_t;
 
 
+qisc_gate_t *createGate (int n); //// oresents to I
+void destroyGate (qisc_gate_t *gate);
+int setGate (qisc_gate_t *gate, const double complex *data);
+int setGateTrusted (qisc_gate_t *gate, const double complex *data);
+int applygate (const qisc_gate_t *gate, qisc_circuit_t *circuit, const int *target_qubits); /// wtf
+bool checkunitary (const qisc_gate_t *gate, double epsilon);
+int makeunitary (qisc_gate_t *gate);
+qisc_gate_t *gatedagger (qisc_gate_t *gate);
 
-Gate *createGate(int n); //// oresents to I
-void destroyGate(Gate *gate);
-int setGate(Gate *gate, const double complex *data);
-int setGateTrusted(Gate *gate, const double complex *data);
-int applygate(const Gate *gate, circuitt *circuit, const int *target_qubits); /// wtf
-bool checkunitary(const Gate *gate, double epsilon);
-int makeunitary(Gate *gate);
-Gate *gatedagger(Gate *gate);
-
-#endif //QISC_GATE_H
+#endif // QISC_GATE_H

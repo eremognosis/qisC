@@ -9,6 +9,9 @@ include(GNUInstallDirs)
 option(QISC_BUILD_SHARED "Build the shared library" ON)
 option(QISC_BUILD_STATIC "Build a static library" ON)
 option(QISC_BUILD_CLI    "Build the qisc CLI" ON)
+option(QISC_ENABLE_OPENMP "Enable OpenMP parallel CPU kernels" ON)
+option(QISC_BUILD_STRESS_TEST "Build the qisc stress benchmark" ON)
+include(CTest)
 
 set(QISC_SOURCES
         src/core/error.c
@@ -20,7 +23,7 @@ set(QISC_SOURCES
         src/algos/fourier.c
 )
 
-# Actual header files (The stuff that tells people how to use the stuff)
+
 set(QISC_HEADERS
         include/qisc.h
         include/core/error.h
@@ -36,6 +39,9 @@ set(QISC_HEADERS
 
 
 find_library(QISC_MATH_LIBRARY m)
+if(QISC_ENABLE_OPENMP)
+    find_package(OpenMP QUIET)
+endif()
 
 # Target configuration helper to stop repeating yourself
 function(qisc_configure_target target_name)
@@ -47,6 +53,9 @@ function(qisc_configure_target target_name)
 
     if(QISC_MATH_LIBRARY)
         target_link_libraries(${target_name} PUBLIC ${QISC_MATH_LIBRARY})
+    endif()
+    if(QISC_ENABLE_OPENMP AND OpenMP_C_FOUND)
+        target_link_libraries(${target_name} PUBLIC OpenMP::OpenMP_C)
     endif()
 endfunction()
 
@@ -85,6 +94,33 @@ if(QISC_BUILD_CLI)
     endif()
 
     set_target_properties(qisc_cli PROPERTIES OUTPUT_NAME qisc)
+endif()
+
+if(BUILD_TESTING)
+    if(TARGET qisC)
+        set(QISC_TEST_LIBRARY qisC)
+    elseif(TARGET qisC_static)
+        set(QISC_TEST_LIBRARY qisC_static)
+    else()
+        message(FATAL_ERROR "Tests require QISC_BUILD_SHARED or QISC_BUILD_STATIC")
+    endif()
+
+    add_executable(qisc_tests tests/test_qisc.c)
+    target_link_libraries(qisc_tests PRIVATE ${QISC_TEST_LIBRARY})
+    add_test(NAME qisc_tests COMMAND qisc_tests)
+endif()
+
+if(QISC_BUILD_STRESS_TEST)
+    if(TARGET qisC)
+        set(QISC_STRESS_LIBRARY qisC)
+    elseif(TARGET qisC_static)
+        set(QISC_STRESS_LIBRARY qisC_static)
+    else()
+        message(FATAL_ERROR "The stress benchmark requires QISC_BUILD_SHARED or QISC_BUILD_STATIC")
+    endif()
+
+    add_executable(qisc_stress tests/stress_test.c)
+    target_link_libraries(qisc_stress PRIVATE ${QISC_STRESS_LIBRARY})
 endif()
 
 # --- Installation (For people who actually finish projects) ---

@@ -5,4 +5,4 @@
 #ifndef QISC_CLASSRED_H
 #define QISC_CLASSRED_H
 
-#endif //QISC_CLASSRED_H
+#endif // QISC_CLASSRED_H
